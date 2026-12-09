@@ -1,4 +1,4 @@
-# MedTrack — мобильный дневник лечения (PWA)
+# MedTrack — мониторинг приверженности пациентов к лечению (PWA)
 
 Учебный проект на основе [web-task-manager](https://github.com/VakhromeevaKate/web-task-manager). React + TypeScript + Vite + TanStack Query, FastAPI + SQLAlchemy + Pydantic, PostgreSQL, Docker Compose. Сохранены исходная архитектура, универсальные компоненты и CRUD-подход; задачи заменены лекарственными назначениями и отдельными событиями приёма.
 
