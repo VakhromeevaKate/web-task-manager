@@ -7,7 +7,7 @@ DATABASE_URL = os.getenv(
     "postgresql+psycopg2://taskuser:taskpass@db:5432/taskdb",
 )
 
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(DATABASE_URL, echo=False)
 
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
