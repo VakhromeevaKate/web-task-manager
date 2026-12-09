@@ -1,27 +1,24 @@
-from datetime import datetime
-from sqlalchemy import String, Boolean, Integer, DateTime, CheckConstraint, func
+from datetime import date, datetime
+from sqlalchemy import String, Date, DateTime, ForeignKey, JSON, UniqueConstraint, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
+class Medication(Base):
+    __tablename__ = 'medications'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    dosage: Mapped[str] = mapped_column(String(100))
+    instructions: Mapped[str] = mapped_column(String(500), default='')
+    start_date: Mapped[date] = mapped_column(Date)
+    end_date: Mapped[date] = mapped_column(Date)
+    schedule: Mapped[list[str]] = mapped_column(JSON)
+    __table_args__ = (CheckConstraint('end_date >= start_date'),)
 
-class Task(Base):
-    __tablename__ = "tasks"
-
-    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    title: Mapped[str] = mapped_column(String(200), nullable=False)
-    done: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    priority: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now(),
-        onupdate=func.now(),
-        nullable=False,
-    )
-
-    __table_args__ = (
-        CheckConstraint("priority BETWEEN 1 AND 5", name="check_priority_range"),
-        CheckConstraint("length(title) > 0", name="check_title_not_empty"),
-    )
+class Intake(Base):
+    __tablename__ = 'intake_logs'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    medication_id: Mapped[int] = mapped_column(ForeignKey('medications.id', ondelete='CASCADE'))
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime)
+    status: Mapped[str] = mapped_column(String(10), default='pending')
+    taken_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    __table_args__ = (UniqueConstraint('medication_id','scheduled_at'), CheckConstraint("status IN ('pending','taken','missed')"))

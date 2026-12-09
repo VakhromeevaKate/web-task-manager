@@ -11,10 +11,7 @@ export default defineConfig({
     host: "0.0.0.0",      // слушать все интерфейсы
     port: 5173,
     strictPort: true,
-    hmr: {
-      host: "localhost",
-      port: 5173,
-    },
+
     proxy: {
       "/api": {
         target: "http://api:8000",     // ← имя сервиса в Docker-сети
